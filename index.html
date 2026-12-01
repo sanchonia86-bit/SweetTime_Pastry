@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sweet Time Pastry</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="logo-placeholder">
+          <img src="https://uploads.onecompiler.io/44t5cwbvt/1785831395229/cae97048-f49b-4b77-aac4-d24a0571650d.jfif" alt="Sweet Time Pastry Logo">
+        </div>
+        <div class="brand-text">
+          <h1>Sweet Time Pastry</h1>
+          <p class="tagline">Freshly Baked Goodness from the Heart</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a id="nav-home" class="active" onclick="showPage('home')">Home</a>
+        <a id="nav-product" onclick="showPage('product')">Product</a>
+        <a id="nav-about" onclick="showPage('about')">About Us</a>
+        <a id="nav-contact" onclick="showPage('contact')">Contact</a>
+        <a id="nav-cart" onclick="showPage('cart')">Cart</a>
+        <a id="nav-support" onclick="showPage('support')">Support</a>
+      </nav>
+
+      <div class="nav-tools">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search..."
+          oninput="handleGlobalSearch()"
+        >
+
+        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <i id="themeIcon" class="fa-solid fa-moon"></i>
+      </button>
+
+      </div>
+    </div>
+  </header>
+
+  <button class="cart-btn" onclick="showPage('cart')" aria-label="Open shopping cart">
+    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+    <span class="count">0</span>
+  </button>
+
+  <div class="container">
+    <div id="home-page" class="page active">
+      <section class="hero-banner">
+        <div class="hero-text">
+          <h2>FRESHLY BAKED<br><span>EVERY SINGLE DAY</span></h2>
+          <p>Indulge in our freshly made French croissants, tarts, and artisanal pastries crafted with warm passion and the finest ingredients.</p>
+          <button class="hero-btn" onclick="showPage('product')">Explore Menu</button>
+        </div>
+        <div class="hero-image-box">
+          <img src="https://uploads.onecompiler.io/44t5cwbvt/1785826105872/Butter%20Croissant.jfif" alt="Hero Pastry" onerror="this.src='https://via.placeholder.com/500x300?text=Hero+Pastry+Image'">
+        </div>
+      </section>
+
+      <h2 class="page-title">Shop Our Favorites</h2>
+      <div id="favorites-grid" class="product-grid"></div>
+    </div>
+
+    <div id="product-page" class="page">
+      <h2 id="product-page-title" class="page-title">Menu</h2>
+      <div id="product-grid" class="product-grid"></div>
+    </div>
+
+    <div id="about-page" class="page">
+      <div class="about-grid">
+        <section class="our-story">
+          <h2 class="page-title">Our Story</h2>
+          <p>Founded in 2026, Sweet Time Pastry started with a simple goal: to bring warmth and sweet moments to every household. What began as a small passion project has grown into a cherished local bakery.</p>
+          <br>
+          <p>We believe in quality, honesty, and hand-crafted care. Every pastry is made from scratch with warmth, serving Marikina City and nearby communities with pride.</p>
+        </section>
+
+        <section class="our-team">
+          <h2 class="page-title">Meet The Team</h2>
+          <div class="team-grid">
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785838075479/Sophia%20Elaine%20Augilera.jpg" alt="Sophia Elaine D. Aguilera" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Sophia Elaine Aguilera</h3>
+              <p>Company Owner</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834581557/Shania%20Maxine%20Barnuevo.jfif" alt="Shania Maxine Barnuevo" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Shania Maxine Barnuevo</h3>
+              <p>Business Partner</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834593239/Lyka%20Tajadao.jfif" alt="Lyka Tajadao" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Lyka Tajadao</h3>
+              <p>Employee</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834603023/Joehaira%20Payong.jfif" alt="Joehaira Vinzon Payong" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Joehaira Payong</h3>
+              <p>Employee</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834607244/Genevieve%20Bere.jpg" alt="Genevieve Austria Bere" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Genevieve Bere</h3>
+              <p>Employee</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834587244/Zae%20Macky%20Cruz.jfif" alt="Zae Macky Robles Cruz" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>Zae Macky Cruz</h3>
+              <p>Employee</p>
+            </div>
+            <div class="team-card">
+              <img src="https://uploads.onecompiler.io/44t5cwbvt/1785834597955/John%20Dave%20Padre.jfif" alt="John Dave Celandog Padre" class="team-img-placeholder" onerror="this.src='https://via.placeholder.com/70'">
+              <h3>John Dave Padre</h3>
+              <p>Employee</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="contact-page" class="page">
+      <h2 class="page-title">Contact Us</h2>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent!');">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter full name" required>
+
+        <label>Email</label>
+        <input type="email" placeholder="Enter email address" required>
+
+        <label>Message</label>
+        <textarea rows="4" placeholder="How can we help?" required></textarea>
+
+        <button type="submit" class="add-btn">Send Message</button>
+      </form>
+
+      <div class="location-grid">
+        <iframe src="https://maps.google.com/maps?q=Marikina&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="200" style="border:0; border-radius:12px;"></iframe>
+        <div>
+          <h3>Contact Info</h3>
+          <p>123 Main Street, Marikina City</p>
+          <p>Phone: 0912-345-6789</p>
+          <p>Email: sweettimepastry@gmail.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-page" class="page">
+      <h2 class="page-title">Your Shopping Cart</h2>
+      <div class="cart-container">
+        <div id="cartItem" class="cart-items-list">Your Cart is empty</div>
+        <div class="sidebar">
+          <h3>Order Summary</h3>
+          <hr style="margin: 10px 0; border-color: var(--border-color);">
+          <label for="customerType">Customer type</label>
+          <select id="customerType" onchange="displaycart()">
+            <option value="student">Student (10% off)</option>
+            <option value="senior">Senior (15% off)</option>
+            <option value="pwd">PWD (20% off)</option>
+            <option value="regular">Regular (no discount)</option>
+          </select>
+          <div id="discount-verification" class="discount-verification">
+            <label>
+              <input type="checkbox" id="discountVerification" onchange="displaycart()">
+              I can present valid proof of eligibility.
+            </label>
+          </div>
+          <div class="order-totals">
+            <div><span>Subtotal:</span><span id="subtotal">₱ 0.00</span></div>
+            <div><span>Discount:</span><span id="discount">₱ 0.00</span></div>
+            <div><span>Delivery:</span><span id="delivery">₱ 0.00</span></div>
+            <div class="order-grand-total"><span>Total:</span><h2 id="total">₱ 0.00</h2></div>
+          </div>
+          <button class="add-btn" onclick="checkoutCart()">Checkout</button>
+        </div>
+      </div>
+      <section id="order-status" class="order-status" hidden aria-live="polite">
+        <h3>Latest Order Status</h3>
+        <p id="order-status-message"></p>
+      </section>
+    </div>
+
+    <div id="support-page" class="page">
+      <h2 class="page-title">Customer Support</h2>
+      <div class="support-layout">
+        <div>
+          <h3>Frequently Asked Questions</h3>
+          <br>
+          <p><strong>Q: How do I track my order?</strong></p>
+          <p style="color:var(--text-muted)">A: Enter your tracking number sent via SMS.</p>
+          <br>
+          <p><strong>Q: How do I request a refund?</strong></p>
+          <p style="color:var(--text-muted)">A: Contact support within 7 days of purchase.</p>
+        </div>
+
+        <div class="ai-chat-card">
+          <h3><i class="fa-solid fa-robot"></i> AI Assistant</h3>
+          <div id="chatMessages" class="chat-messages">
+            <div class="msg bot">Hello! How can I help you with your order today?</div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask a question..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+            <button class="add-btn" style="width: auto;" onclick="sendChatMessage()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Sweet Time Pastry. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
